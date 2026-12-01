@@ -75,3 +75,25 @@ rule visualise:
         Rscript 4_visualisation.R
         """
 
+rule clean:
+    "Reset workspace"
+    shell: """
+    if [ -d logs ]; then
+      rm -r logs
+    else
+      echo "directory logs does not exist"
+    fi
+    if [ -d results ]; then
+      rm -r results
+    else
+      echo "directory results does not exist"
+    fi
+    if [ -d raw ]; then
+        rm -f raw/*
+    else mkdir raw
+    fi
+    if [ -d clean ]; then
+        rm -f clean/*
+    else mkdir clean
+    fi
+    """
